@@ -1,0 +1,240 @@
+/* Bargain Beacon — a midnight-sale look: deep navy, warm amber, one accent.
+   Original design, system fonts only, no web fonts, no images. */
+
+:root {
+  --bg: #0c1220;
+  --panel: #141c30;
+  --panel-2: #1a2440;
+  --ink: #eef2fa;
+  --muted: #9aa8c4;
+  --line: #263154;
+  --amber: #ffb020;
+  --amber-soft: #ffd97a;
+  --green: #3ddc97;
+  --blue: #6aa9ff;
+  --red: #ff6b6b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--amber-soft); }
+a:hover { color: var(--amber); }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 20px 6px;
+}
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.beacon { color: var(--amber); font-size: 1.5rem; vertical-align: -2px; }
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: 600;
+}
+.site-header nav a:hover { color: var(--ink); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 8px 20px 40px; }
+
+.hero { padding: 26px 4px 10px; }
+.kicker {
+  color: var(--amber);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  margin: 0 0 6px;
+}
+.hero h1 { font-size: 2.6rem; line-height: 1.05; margin: 0 0 10px; }
+.lede { font-size: 1.1rem; color: var(--ink); max-width: 720px; margin: 0 0 6px; }
+.window { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 12px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.controls input[type="search"] {
+  flex: 2 1 220px;
+  min-width: 200px;
+}
+.controls select, .controls input[type="search"] {
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+.controls select:focus, .controls input[type="search"]:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+.count { color: var(--muted); font-size: 0.95rem; margin: 4px 2px 14px; }
+.count a { color: var(--amber-soft); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card:hover { border-color: var(--amber); }
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.store-dot {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--store, #888);
+  display: inline-block;
+}
+.store-name { font-weight: 700; color: var(--ink); }
+.cat { margin-left: auto; }
+.verdict {
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.verdict-deep { background: #123f2c; color: var(--green); }
+.verdict-strong { background: #3a2f10; color: var(--amber-soft); }
+.verdict-decent { background: #1d3355; color: var(--blue); }
+.verdict-routine { background: #2a2f3d; color: var(--muted); }
+
+.card h3 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--amber-soft); text-decoration: underline; }
+.prices { display: flex; align-items: baseline; gap: 10px; }
+.prices .sale { font-size: 1.55rem; font-weight: 800; color: var(--amber); }
+.prices .usual { color: var(--muted); }
+.prices .pct {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--green);
+  font-size: 1.05rem;
+}
+.prices.big .sale { font-size: 2.2rem; }
+.save-line { margin: 0; color: var(--green); font-weight: 600; }
+.checked { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.cta {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  background: var(--amber);
+  color: #1a1200;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+.cta:hover { background: var(--amber-soft); color: #1a1200; }
+.big-cta { font-size: 1.05rem; padding: 13px 18px; margin: 6px 0 4px; }
+
+.empty { color: var(--muted); padding: 30px 6px; font-size: 1.05rem; }
+
+.how {
+  margin-top: 34px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.how h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.how ul { margin: 0 0 10px; padding-left: 20px; }
+.how li { margin: 5px 0; }
+.how p { margin: 0; color: var(--muted); }
+
+.back { margin: 14px 0 4px; }
+.detail { max-width: 780px; }
+.detail h1 { font-size: 1.9rem; line-height: 1.2; margin: 10px 0 12px; }
+.detail .note { font-size: 1.05rem; }
+.facts {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 6px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 18px 0;
+}
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.95rem;
+}
+.compare th, .compare td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.compare tr.here { background: var(--panel-2); }
+.compare-note { color: var(--muted); }
+.about h2 { margin-top: 26px; }
+.about ul { padding-left: 20px; }
+.about li { margin: 6px 0; }
+
+.site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 34px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Phone layout */
+@media (max-width: 640px) {
+  .site-header { padding: 14px 16px 4px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .brand { font-size: 1.15rem; }
+  .site-header nav a { margin-left: 0; margin-right: 16px; font-size: 0.9rem; }
+  .hero h1 { font-size: 2rem; }
+  .lede { font-size: 1rem; }
+  .controls { flex-direction: column; }
+  .controls input[type="search"] { flex: none; width: 100%; }
+  .controls select { width: 100%; }
+  .grid { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .compare { font-size: 0.85rem; }
+  .prices.big .sale { font-size: 1.8rem; }
+}
